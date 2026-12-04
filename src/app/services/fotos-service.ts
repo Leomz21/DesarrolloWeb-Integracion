@@ -22,6 +22,11 @@ export class FotosService {
     return this.http.post<Foto>(this.url, foto);
   }
 
+  // Reto: editar una foto (p. ej. la calificación) → PATCH /api/fotos/:id
+  actualizar(id: number, cambios: Partial<NuevaFoto>) {
+    return this.http.patch<Foto>(`${this.url}/${id}`, cambios);
+  }
+
   eliminar(id: number) {
     return this.http.delete<void>(`${this.url}/${id}`);
   }

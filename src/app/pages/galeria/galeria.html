@@ -6,9 +6,9 @@
       type="search"
       placeholder="Buscar por título…"
       [(ngModel)]="busqueda"
-      (keyup.enter)="cargar()"
+      (keyup.enter)="buscar()"
     />
-    <button type="button" class="btn btn-outline-primary" (click)="cargar()">
+    <button type="button" class="btn btn-outline-primary" (click)="buscar()">
       Buscar
     </button>
   </div>
@@ -28,14 +28,35 @@
                 <span class="badge text-bg-secondary me-1">{{ e.texto }}</span>
               }
             </div>
+
             @if (auth.autenticado()) {
-              <button
-                type="button"
-                class="btn btn-sm btn-outline-danger m-2"
-                (click)="eliminar(foto)"
-              >
-                Eliminar
-              </button>
+              <!-- Reto: editar la calificación + eliminar -->
+              <div class="input-group input-group-sm px-2 pb-2">
+                <input
+                  #cal
+                  type="number"
+                  class="form-control"
+                  min="0"
+                  max="5"
+                  step="0.5"
+                  [value]="foto.calificacion"
+                  aria-label="Calificación"
+                />
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary"
+                  (click)="actualizarCalificacion(foto, cal.value)"
+                >
+                  Nota
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-outline-danger"
+                  (click)="eliminar(foto)"
+                >
+                  Eliminar
+                </button>
+              </div>
             }
           </div>
         </div>
@@ -43,5 +64,28 @@
         <p>No hay fotos.</p>
       }
     </div>
+
+    <!-- Reto: paginación -->
+    @if (totalPaginas() > 1) {
+      <div class="d-flex justify-content-center align-items-center gap-3 my-4">
+        <button
+          type="button"
+          class="btn btn-outline-secondary"
+          [disabled]="page() === 1"
+          (click)="anterior()"
+        >
+          ← Anterior
+        </button>
+        <span>Página {{ page() }} de {{ totalPaginas() }}</span>
+        <button
+          type="button"
+          class="btn btn-outline-secondary"
+          [disabled]="page() >= totalPaginas()"
+          (click)="siguiente()"
+        >
+          Siguiente →
+        </button>
+      </div>
+    }
   }
 </div>

@@ -1,7 +1,7 @@
 import { computed, inject, Service, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { tap } from 'rxjs';
+import { switchMap, tap } from 'rxjs';
 import { API_URL } from '../api.config';
 
 @Service()
@@ -23,6 +23,13 @@ export class AuthService {
           this.token.set(access_token);
         }),
       );
+  }
+
+  // Reto: registrar y luego iniciar sesión automáticamente
+  registro(nombre: string, email: string, password: string) {
+    return this.http
+      .post(`${API_URL}/auth/registro`, { nombre, email, password })
+      .pipe(switchMap(() => this.login(email, password)));
   }
 
   logout() {

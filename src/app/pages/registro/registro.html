@@ -1,0 +1,42 @@
+<form class="card p-4 mx-auto" style="max-width: 380px" (ngSubmit)="registrar()">
+  <h2 class="h4 mb-3">Crear cuenta</h2>
+
+  @if (errores().length) {
+    <div class="alert alert-danger py-2">
+      <ul class="mb-0">
+        @for (msg of errores(); track msg) {
+          <li>{{ msg }}</li>
+        }
+      </ul>
+    </div>
+  }
+
+  <input
+    class="form-control mb-2"
+    name="nombre"
+    placeholder="Nombre"
+    [(ngModel)]="nombre"
+    required
+  />
+  <input
+    class="form-control mb-2"
+    type="email"
+    name="email"
+    placeholder="Correo"
+    [(ngModel)]="email"
+    required
+  />
+  <input
+    class="form-control mb-1"
+    type="password"
+    name="password"
+    placeholder="Contraseña"
+    [(ngModel)]="password"
+    required
+    minlength="8"
+  />
+  <small class="text-muted d-block mb-3">Mínimo 8 caracteres.</small>
+
+  <button class="btn btn-primary w-100 mb-2">Registrarme</button>
+  <a routerLink="/login" class="d-block text-center">Ya tengo cuenta</a>
+</form>
