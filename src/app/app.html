@@ -1,0 +1,15 @@
+<nav class="navbar navbar-expand bg-light border-bottom mb-3">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/">📷 Álbum</a>
+    <div class="navbar-nav ms-auto">
+      @if (auth.autenticado()) {
+        <a class="nav-link" routerLink="/fotos/nueva">+ Nueva foto</a>
+        <button type="button" class="btn btn-link nav-link" (click)="auth.logout()">Salir</button>
+      } @else {
+        <a class="nav-link" routerLink="/login">Ingresar</a>
+      }
+    </div>
+  </div>
+</nav>
+
+<router-outlet />

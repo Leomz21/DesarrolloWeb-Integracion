@@ -1,0 +1,48 @@
+<form class="card p-4 mx-auto" style="max-width: 480px" (ngSubmit)="guardar()">
+  <h2 class="h4 mb-3">Nueva foto</h2>
+
+  @if (errores().length) {
+    <div class="alert alert-danger py-2">
+      <ul class="mb-0">
+        @for (msg of errores(); track msg) {
+          <li>{{ msg }}</li>
+        }
+      </ul>
+    </div>
+  }
+
+  <input
+    class="form-control mb-2"
+    name="titulo"
+    placeholder="Título"
+    [(ngModel)]="titulo"
+    required
+  />
+  <input
+    class="form-control mb-2"
+    name="ruta"
+    type="url"
+    placeholder="URL de la imagen (https://…)"
+    [(ngModel)]="ruta"
+    required
+  />
+  <label class="form-label">Calificación (0 a 5)</label>
+  <input
+    class="form-control mb-2"
+    name="calificacion"
+    type="number"
+    min="0"
+    max="5"
+    step="0.5"
+    [(ngModel)]="calificacion"
+    required
+  />
+  <input
+    class="form-control mb-3"
+    name="etiquetas"
+    placeholder="Etiquetas separadas por coma (playa, noche)"
+    [(ngModel)]="etiquetas"
+  />
+
+  <button class="btn btn-primary w-100">Guardar</button>
+</form>
